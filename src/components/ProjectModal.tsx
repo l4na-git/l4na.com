@@ -1,5 +1,11 @@
 import { useState, useEffect, useRef } from "react"
 
+declare global {
+  interface Window {
+    gtag?: (...args: unknown[]) => void
+  }
+}
+
 export interface Project {
   title: string
   description: string
@@ -51,6 +57,7 @@ export function ProjectModal() {
       triggerRef.current = active instanceof HTMLElement ? active : null
       setSelectedMedia(0)
       setProject(e.detail)
+      window.gtag?.("event", "select_content", { content_type: "project", content_id: e.detail.title })
     }
     window.addEventListener("open-project-modal", handler)
     return () => window.removeEventListener("open-project-modal", handler)
