@@ -2,6 +2,7 @@
 startDate: 2026-10-01
 ongoing: true
 title: "みんなのきろく"
+featuredOrder: 2
 description: "家族の「認知症かもしれない」という不安に対し、日々の「なんか気になる」を記録・共有し、専門家への相談につなげるWebアプリ"
 tech: ["TypeScript", "SvelteKit", "SQLite", "Drizzle", "Cloudflare Access", "Docker", "Vitest", "Playwright"]
 team:

@@ -2,6 +2,7 @@
 startDate: 2025-12-01
 ongoing: true
 title: "LiveFx"
+featuredOrder: 1
 description: |
   ライブやイベント向けの双方向インタラクティブシステム。スマートフォンを使って演出に参加することができる。
 tech: ["React", "TypeScript", "Docker", "WebSocket", "AWS"]

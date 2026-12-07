@@ -10,6 +10,7 @@ const projects = defineCollection({
       endDate: z.coerce.date().optional(), // 終了月。期間が確定している場合のみ設定
       ongoing: z.boolean().optional(), // 継続中の場合true（endDateとは排他）。どちらも未設定なら単発（ハッカソン等）
       title: z.string(),
+      featuredOrder: z.number().int().positive().optional(), // 設定した作品だけホームに表示し、小さい順に並べる
       description: z.string(),
       tech: z.array(z.string()),
       team: z
