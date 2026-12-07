@@ -2,7 +2,6 @@
 startDate: 2026-07-01
 ongoing: true
 title: "FREE WAND"
-featuredOrder: 4
 description: |
   杖(スマホ)を振って空中に魔法陣を描く体験型展示を制作し、東京ゲームショウ2026のアカデミーコーナーにて出展した。
 tech: ["Swift", "ARKit", "Core Motion", "Python", "ModernGL", "OpenCV", "GLSL"]
