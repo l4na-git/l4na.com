@@ -51,6 +51,9 @@ const FEATURED_COUNT = 3
 if (!all && entries.length !== FEATURED_COUNT) {
   throw new Error(`ホームに表示する制作物は${FEATURED_COUNT}件にしてください（featuredOrder 設定済み: ${entries.map((e) => e.id).join(', ')}）`)
 }
+if (!all && new Set(entries.map((e) => e.data.featuredOrder)).size !== entries.length) {
+  throw new Error(`featuredOrder が重複しています（${entries.map((e) => `${e.id}: ${e.data.featuredOrder}`).join(', ')}）`)
+}
 
 const Heading = all ? 'h1' : 'h2'
 
