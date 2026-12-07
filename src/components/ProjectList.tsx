@@ -96,7 +96,7 @@ export function ProjectList({ projects, filterable = false }: Props) {
           {filtered.map((project) => (
             <article
               key={project.title}
-              className="bg-card rounded-2xl shadow-sm border border-border flex flex-col overflow-hidden w-full md:w-[calc(50%-0.75rem)] lg:w-[calc((100%-3rem)/3)]"
+              className="bg-card rounded-2xl shadow-sm border border-border flex flex-col overflow-hidden w-full md:w-[calc(50%-0.75rem-1px)] lg:w-[calc((100%-3rem)/3-1px)]"
             >
               <img
                 src={project.thumbnail.src}
