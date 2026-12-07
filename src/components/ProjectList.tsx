@@ -92,11 +92,11 @@ export function ProjectList({ projects, filterable = false }: Props) {
       {filtered.length === 0 ? (
         <p className="text-center text-sm text-muted-foreground py-12">該当する制作物はありません</p>
       ) : (
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className={`flex flex-wrap gap-6 ${filterable ? "justify-start" : "justify-center"}`}>
           {filtered.map((project) => (
             <article
               key={project.title}
-              className="bg-card rounded-2xl shadow-sm border border-border flex flex-col overflow-hidden"
+              className="bg-card rounded-2xl shadow-sm border border-border flex flex-col overflow-hidden w-full md:w-[calc(50%-0.75rem)] lg:w-[calc((100%-3rem)/3)]"
             >
               <img
                 src={project.thumbnail.src}
