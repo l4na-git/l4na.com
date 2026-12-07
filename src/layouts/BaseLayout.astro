@@ -12,7 +12,7 @@ interface Props {
 const {
 	title = "l4na's portfolio",
 	description = "l4naのポートフォリオサイトです。ITの専門学生として、エンジニアを目指しています。スキル、制作物、活動をまとめています。",
-	path = '/',
+	path = Astro.url.pathname,
 } = Astro.props;
 
 const siteUrl = new URL(path, Astro.site);
