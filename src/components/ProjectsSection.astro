@@ -35,8 +35,27 @@ async function resolveImage(image: ImageMetadata, alt: string) {
   return { src: optimized.src, alt, width: optimized.attributes.width, height: optimized.attributes.height }
 }
 
-const entries = await getCollection('projects')
-entries.sort((a, b) => b.data.startDate.getTime() - a.data.startDate.getTime() || a.id.localeCompare(b.id))
+interface Props {
+  all?: boolean // true: 全件＋絞り込み（/projects）、false: featuredOrder設定済みのみ（ホーム）
+}
+const { all = false } = Astro.props
+
+const allEntries = await getCollection('projects')
+const entries = all
+  ? allEntries.sort((a, b) => b.data.startDate.getTime() - a.data.startDate.getTime() || a.id.localeCompare(b.id))
+  : allEntries
+      .filter((e) => e.data.featuredOrder !== undefined)
+      .sort((a, b) => a.data.featuredOrder! - b.data.featuredOrder!)
+
+const FEATURED_COUNT = 3
+if (!all && entries.length !== FEATURED_COUNT) {
+  throw new Error(`ホームに表示する制作物は${FEATURED_COUNT}件にしてください（featuredOrder 設定済み: ${entries.map((e) => e.id).join(', ')}）`)
+}
+if (!all && new Set(entries.map((e) => e.data.featuredOrder)).size !== entries.length) {
+  throw new Error(`featuredOrder が重複しています（${entries.map((e) => `${e.id}: ${e.data.featuredOrder}`).join(', ')}）`)
+}
+
+const Heading = all ? 'h1' : 'h2'
 
 const projects = await Promise.all(
   entries.map(async (entry) => {
@@ -65,16 +84,32 @@ const projects = await Promise.all(
 )
 ---
 
-<section id="projects" class="py-20 px-4 md:px-8 lg:px-12">
+<section id="projects" class:list={['pb-20 px-4 md:px-8 lg:px-12', all ? 'pt-28' : 'pt-20']}>
   <div class="max-w-6xl mx-auto">
+    {all && (
+      <a href="/" class="inline-block mb-6 text-sm text-sky-dark hover:text-navy transition-colors">
+        ← ホームに戻る
+      </a>
+    )}
     <div class="text-center mb-10">
       <p class="text-xs font-medium text-sky-dark uppercase tracking-widest mb-2">Projects</p>
-      <h2 class="text-2xl md:text-3xl font-bold text-navy">
-        制作物
-      </h2>
+      <Heading class="text-2xl md:text-3xl font-bold text-navy">
+        {all ? '制作物一覧' : '制作物'}
+      </Heading>
     </div>
 
-    <ProjectList projects={projects} client:load />
+    <ProjectList projects={projects} filterable={all} client:load />
+
+    {!all && (
+      <div class="mt-10 text-center">
+        <a
+          href="/projects"
+          class="inline-flex items-center px-6 py-3 text-sm font-medium rounded-full border border-sky-medium/50 text-sky-dark hover:bg-sky-light transition-colors"
+        >
+          すべての制作物を見る →
+        </a>
+      </div>
+    )}
   </div>
 
   <ProjectModal client:only="react" />

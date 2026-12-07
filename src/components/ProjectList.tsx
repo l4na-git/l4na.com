@@ -6,6 +6,7 @@ const CONTEXTS = ["自主制作", "授業課題", "ハッカソン", "プロジ�
 
 interface Props {
   projects: Project[]
+  filterable?: boolean
 }
 
 interface FilterGroupProps {
@@ -47,7 +48,7 @@ function FilterGroup({ label, options, selected, onSelect }: FilterGroupProps) {
   )
 }
 
-export function ProjectList({ projects }: Props) {
+export function ProjectList({ projects, filterable = false }: Props) {
   const [format, setFormat] = useState<string | null>(null)
   const [context, setContext] = useState<string | null>(null)
 
@@ -62,38 +63,40 @@ export function ProjectList({ projects }: Props) {
 
   return (
     <>
-      <div className="mb-8">
-        <div className="flex flex-col gap-3 w-fit max-w-full mx-auto mb-4">
-          <FilterGroup label="開発形態" options={FORMATS} selected={format} onSelect={setFormat} />
-          <FilterGroup label="制作のきっかけ" options={CONTEXTS} selected={context} onSelect={setContext} />
+      {filterable && (
+        <div className="mb-8">
+          <div className="flex flex-col gap-3 w-fit max-w-full mx-auto mb-4">
+            <FilterGroup label="開発形態" options={FORMATS} selected={format} onSelect={setFormat} />
+            <FilterGroup label="制作のきっかけ" options={CONTEXTS} selected={context} onSelect={setContext} />
+          </div>
+          <div className="flex items-center justify-center gap-3 text-xs text-muted-foreground">
+            <span aria-live="polite">
+              {filtered.length} / {projects.length} 件
+            </span>
+            {isFiltered && (
+              <button
+                type="button"
+                onClick={() => {
+                  setFormat(null)
+                  setContext(null)
+                }}
+                className="underline text-sky-dark hover:text-navy cursor-pointer"
+              >
+                絞り込みを解除
+              </button>
+            )}
+          </div>
         </div>
-        <div className="flex items-center justify-center gap-3 text-xs text-muted-foreground">
-          <span aria-live="polite">
-            {filtered.length} / {projects.length} 件
-          </span>
-          {isFiltered && (
-            <button
-              type="button"
-              onClick={() => {
-                setFormat(null)
-                setContext(null)
-              }}
-              className="underline text-sky-dark hover:text-navy cursor-pointer"
-            >
-              絞り込みを解除
-            </button>
-          )}
-        </div>
-      </div>
+      )}
 
       {filtered.length === 0 ? (
         <p className="text-center text-sm text-muted-foreground py-12">該当する制作物はありません</p>
       ) : (
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className={`flex flex-wrap gap-6 ${filterable ? "justify-start" : "justify-center"}`}>
           {filtered.map((project) => (
             <article
               key={project.title}
-              className="bg-card rounded-2xl shadow-sm border border-border flex flex-col overflow-hidden"
+              className="bg-card rounded-2xl shadow-sm border border-border flex flex-col overflow-hidden w-full md:w-[calc(50%-0.75rem-1px)] lg:w-[calc((100%-3rem)/3-1px)]"
             >
               <img
                 src={project.thumbnail.src}
